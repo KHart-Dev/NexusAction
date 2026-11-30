@@ -1,0 +1,28 @@
+{
+  "engine": {
+    "association": "installed",
+    "id": "nexus",
+    "version": "1.8.5"
+  },
+  "modules": [
+    {
+      "dependencies": [],
+      "id": "ManagedGameplay",
+      "language": "CSharp",
+      "name": "ManagedGameplay",
+      "path": "Source/ManagedGameplay",
+      "type": "Game"
+    }
+  ],
+  "name": "NexusAction",
+  "paths": {
+    "assets": "Assets",
+    "config": "Config",
+    "levels": "Levels",
+    "source": "Source"
+  },
+  "projectId": "28924c60-1860-488c-9cfa-7bf5f2729310",
+  "projectVersion": "0.1.0",
+  "schemaVersion": 1,
+  "startupLevel": "Levels/Startup.level"
+}

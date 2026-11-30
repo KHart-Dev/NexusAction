@@ -1,0 +1,17 @@
+{
+  "aliases": {
+    "input/ia_attack.inputaction": "887fa841-4308-4b1e-82ec-32f6cb448e71",
+    "input/ia_cancel.inputaction": "d5a7fbe6-fe98-4b16-abf1-3f60d13a8729",
+    "input/ia_jump.inputaction": "5277e343-8007-4c9c-82fa-661277379133",
+    "input/ia_move.inputaction": "2b5d7795-1ceb-4625-baf6-c01f6485eafd",
+    "input/ia_pause.inputaction": "7f53dba4-baaf-4e88-a9a0-26c4d4bc5928"
+  },
+  "assets": {
+    "2b5d7795-1ceb-4625-baf6-c01f6485eafd": "Input/IA_Move.inputaction",
+    "5277e343-8007-4c9c-82fa-661277379133": "Input/IA_Jump.inputaction",
+    "7f53dba4-baaf-4e88-a9a0-26c4d4bc5928": "Input/IA_Pause.inputaction",
+    "887fa841-4308-4b1e-82ec-32f6cb448e71": "Input/IA_Attack.inputaction",
+    "d5a7fbe6-fe98-4b16-abf1-3f60d13a8729": "Input/IA_Cancel.inputaction"
+  },
+  "version": 1
+}

@@ -1,0 +1,1 @@
+<Solution><Project Path="GameEditor.vcxproj" Id="f8ab756d-42cf-4cf9-9981-3a0d5e81499b" /><Project Path="GameRuntime.vcxproj" Id="28924c60-1860-488c-9cfa-7bf5f2729310" /><Project Path="GameScripts.csproj"><Build Project="false" /></Project><Project Path="ManagedBootstrap.vcxproj" Id="aa618a8a-b648-483a-b9e0-60d4bd26d3e1" /></Solution>

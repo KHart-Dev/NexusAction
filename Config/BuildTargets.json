@@ -1,0 +1,10 @@
+{
+    "schemaVersion":  1,
+    "runtimeProject":  "GameRuntime.vcxproj",
+    "editorProject":  "GameEditor.vcxproj",
+    "runtimeExecutable":  "Build/Bin/x64/{configuration}/GameRuntime.exe",
+    "editorExecutable":  "Build/Bin/x64/{configuration}/GameEditor.exe",
+    "managedRuntime":  "Mono",
+    "gameScripts":  "Build/Bin/x64/{configuration}/Managed/GameScripts.dll",
+    "managedBootstrap":  "Build/Bin/x64/{configuration}/Managed/Nexus.Managed.Bootstrap.dll"
+}

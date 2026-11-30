@@ -1,0 +1,9 @@
+/Build/
+/Intermediate/
+/Cache/
+/Generated/
+/.vs/
+*.user
+/Nexus.Engine.local.props
+/.nexus-preview/ProjectThumbnail.png
+/.nexus-preview/LastLaunch.txt

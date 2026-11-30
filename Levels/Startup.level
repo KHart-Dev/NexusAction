@@ -1,0 +1,43 @@
+NEXUS_LEVEL 15
+LEVEL "Startup"
+LIGHTING 0
+ENVIRONMENT "" 1 0
+ENTITY 13273145483811496103 1 "Ground"
+TRANSFORM 0 0.0918222666 0 0 0 0 1 30 1 30
+PARENT 0 0
+CAMERA 0
+PRIMITIVE 1 1 1 1 1 1 4294967295 1 "" "Textures/Develop/Dark/texture_08.png" 0 0 1 1 1 1 0 1 1 0 0 0 1 3 30 30 0 0
+DIRECTIONAL_LIGHT 0
+COMPONENTS 0
+END_ENTITY
+ENTITY 13273145483811496103 3 "Sky"
+TRANSFORM 0 0 0 0 0 0 1 1 1 1
+PARENT 0 0
+CAMERA 0
+PRIMITIVE 0
+DIRECTIONAL_LIGHT 0
+COMPONENTS 4
+COMPONENT "ExponentialHeightFog" object 2 "fields" object 9 "atmosphereContribution" float 1 "color" array 3 float 0.44999998807907104 float 0.55000001192092896 float 0.64999997615814209 "cutoffDistance" float 0 "density" float 0.0099999997764825821 "enabled" bool 1 "heightFalloff" float 0.20000000298023224 "heightOffset" float 0 "maxOpacity" float 1 "startDistance" float 0 "type" string "ExponentialHeightFog"
+COMPONENT "SkyAtmosphere" object 2 "fields" object 10 "driveSun" bool 1 "enabled" bool 1 "mieAnisotropy" float 0.8399999737739563 "mieScale" float 1.6299999952316284 "nightIntensity" float 0.0020000000949949026 "rayleighScale" float 1 "skyIntensity" float 1.2599999904632568 "sunAzimuth" float 240 "sunIntensity" float 3.8599998950958252 "timeOfDay" float 14.590000152587891 "type" string "SkyAtmosphere"
+COMPONENT "SkyLight" object 2 "fields" object 3 "enabled" bool 1 "intensity" float 1 "useAtmosphere" bool 1 "type" string "SkyLight"
+COMPONENT "SkyRenderer" object 2 "fields" object 2 "enabled" bool 1 "intensity" float 1 "type" string "SkyRenderer"
+END_ENTITY
+ENTITY 13273145483811496103 4 "Camera"
+TRANSFORM 0 2.86159658 -10.1477623 0 0 0 1 1 1 1
+PARENT 0 0
+CAMERA 1 0.785398185 0.100000001 1000 1 1 0
+PRIMITIVE 0
+DIRECTIONAL_LIGHT 0
+COMPONENTS 0
+END_ENTITY
+ENTITY 13273145483811496103 5 "Entity"
+TRANSFORM 0 0 0 0 0 0 1 1 1 1
+PARENT 0 0
+CAMERA 0
+PRIMITIVE 1 1 1 1 1 1 4294967295 1 "Models/Robot/scene.gltf" "" 0 0 1 1 1 1 0 1 1 0 0 0 1 0 1 1 0 0
+DIRECTIONAL_LIGHT 0
+COMPONENTS 2
+COMPONENT "AnimationPlayer" object 2 "fields" object 13 "animationAsset" string "" "animationIndex" uint 6 "blendAnimationAsset" string "" "blendAnimationIndex" uint 0 "blendLoop" bool 1 "blendTime" float 0 "blendWeight" float 0 "fadeDuration" float 0 "fadeElapsed" float 0 "loop" bool 1 "playbackSpeed" float 1 "playing" bool 1 "time" float 0 "type" string "AnimationPlayer"
+COMPONENT "Script" object 2 "fields" object 5 "additional" array 0 "enabled" bool 1 "propertyState" string "" "scriptType" string "ManagedGameplay.behaviours.PlayerMove" "slotId" object 2 "fields" object 2 "high" uint 12788530823921560584 "low" uint 1 "type" string "PersistentId" "type" string "Script"
+END_ENTITY
+END_LEVEL

@@ -1,0 +1,378 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Nexus.Managed</name>
+    </assembly>
+    <members>
+        <member name="T:Nexus.Managed.Entity">
+            <summary>セッション内のエンティティとそのコンポーネントにアクセスするハンドルです。</summary>
+        </member>
+        <member name="M:Nexus.Managed.Entity.HasComponent(System.String)">
+            <summary>Reflectionの安定Type IDで現在のComponentの有無を確認する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.Entity.AddComponent(System.String)">
+            <summary>既存Sceneへ既定値で追加する。必須Component / Scriptは専用APIを使う。</summary>
+        </member>
+        <member name="M:Nexus.Managed.Entity.TryGetTransform(Nexus.Managed.LocalTransform@)">
+            <summary>既存TransformComponentのLocal値を取得する。Entity破棄・Component不在ならfalse。返す値の変更は明示的にTransformへ書き戻す。</summary>
+        </member>
+        <member name="P:Nexus.Managed.Entity.Transform">
+            <summary>エンティティのローカル座標での移動、回転、拡大率を取得または設定します。</summary>
+        </member>
+        <member name="P:Nexus.Managed.Entity.WorldMatrix">
+            <summary>現在のLocal値と親階層から計算したコピー。Engine側のmatrix cache更新を待たない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.Entity.AddForce(System.Numerics.Vector3)">
+            <summary>共通ECSのDynamic RigidBodyへ力を追加する。Body pointerは保持しない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.Entity.AddImpulse(System.Numerics.Vector3)">
+            <summary>共通ECSのDynamic RigidBodyへ力積を追加する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.Entity.SetScript``1(System.Boolean)">
+            <summary>主Scriptを設定・置換する旧API。追加Scriptは維持する。追加にはAddScriptを使う。</summary>
+        </member>
+        <member name="M:Nexus.Managed.Entity.RemoveScript">
+            <summary>従来互換として全Scriptを解除する。個別解除はGameScript.Removeを使う。</summary>
+        </member>
+        <member name="M:Nexus.Managed.Entity.AddScript``1(System.Boolean)">
+            <summary>別TypeのScriptを追加する。同じ正規IDがあれば既存関連付けを返す。</summary>
+        </member>
+        <member name="M:Nexus.Managed.Entity.AddScriptInstance``1(System.Boolean)">
+            <summary>同じ型でも独立したScript instanceを追加する。公開値とEnabledは別々に保持する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.Entity.GetScripts">
+            <summary>保存された順序で関連付けを取得する。Behaviour object自体は公開しない。</summary>
+        </member>
+        <member name="T:Nexus.Managed.GameWorld">
+            <summary>現在のゲームセッションの World。所有スレッドでエンティティやサービスにアクセスできます。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.ReadProperties(Nexus.Managed.Interop.EntityHandle,System.UInt64)">
+            <summary>所有threadでcaller-owned bufferへコピーする。旧関連付けへの書込はNativeが拒否する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.CreateEntity(System.String)">
+            <summary>既存Levelに永続IDとTransformを持つEntityを生成する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.Entities">
+            <summary>世代付きHandleを一括取得する。Native objectのアドレスを返さない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.TryScript(Nexus.Managed.Interop.EntityHandle,System.UInt64,Nexus.Managed.Interop.ScriptState@)">
+            <summary>旧Bootstrap経路では主Scriptだけを検証する。新経路は数値tokenで全関連付けを解決する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.ScriptCall(System.UInt32,Nexus.Managed.Interop.EntityHandle,System.UInt64,System.Boolean,System.String,System.UInt32)">
+            <summary>共通client/thread/旧世代書込制約を使う。mutationを容量照会で二度呼ばない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.InvokeNative(System.String,System.UInt32,Nexus.Managed.Entity,System.ReadOnlySpan{System.Byte})">
+            <summary>一回のInteropでNative Moduleの明示登録APIを実行する。応答は4096 byte以下。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.PublishEvent(System.String,System.UInt32,Nexus.Managed.Entity,System.ReadOnlySpan{System.Byte})">
+            <summary>同じWorldの他clientへ有界queueで配送する。schemaはType IDとVersionで明示する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.TryPollEvent(Nexus.Managed.GameEvent@)">
+            <summary>Engine queueから一つコピーする。Runtime所有threadだけで使用する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.InvokeWorldCommand(System.String,Nexus.Managed.Interop.EntityHandle,System.Byte[],System.Boolean)">
+            <summary>共通のsession / Thread / Reload検査後に固定Engine protocolを呼び出す。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.GetTransforms(Nexus.Managed.Entity[])">
+            <summary>最大64 EntityのLocal Transformを一回のInteropでコピーする。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.SetTransforms(Nexus.Managed.Entity[],Nexus.Managed.LocalTransform[])">
+            <summary>最大64件を全件検証後に更新する。不正Handle / 値を含む場合は一件も反映しない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.Query(System.String)">
+            <summary>既存ECSで指定Componentを持つEntityを列挙する。列挙中に構造変更を挟まない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.BindNativeFunction(System.String,System.String,System.UInt32,System.String,System.UInt32,Nexus.Managed.NativeType,Nexus.Managed.NativeType[])">
+            <summary>Module / System / Function / Versionと全署名を照合する。C++内部型の自動公開は行わない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.InvokeBinding(Nexus.Managed.NativeFunction,Nexus.Managed.NativeValue[])">
+            <summary>pinを呼出し中に限定し、戻り値をManaged所有値へコピーしてから解放する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.GetPhysicsContacts(System.UInt32@)">
+            <summary>最後のPhysics stepの非消費snapshot。最大4096件。容量超過はdroppedで通知する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.EnablePhysicsContactEvents(System.Boolean)">
+            <summary>共通Event queueへの接触通知を有効にする。購読時は毎frame TryPollEventでqueueを消費する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.Raycast(System.Numerics.Vector3,System.Numerics.Vector3,System.Single,Nexus.Managed.PhysicsHit@)">
+            <summary>既存ECSのColliderへ最近傍Raycastする。方向はNativeで正規化され、無衝突時はfalse。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.Raycast(System.Numerics.Vector3,System.Numerics.Vector3,System.Single,System.UInt32,Nexus.Managed.PhysicsHit@)">
+            <summary>所属layerがmaskに含まれるColliderだけを照会する。mask=0は常に無衝突。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.Raycast(System.Numerics.Vector3,System.Numerics.Vector3,System.Single,System.UInt32,System.Boolean,Nexus.Managed.Entity,Nexus.Managed.PhysicsHit@)">
+            <summary>判定前にTriggerおよび指定した同WorldのEntityを除外し、残りから最近傍を返す。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.ProbeGround(System.Numerics.Vector3,System.Single,System.Single,Nexus.Managed.PhysicsGroundHit@,Nexus.Managed.Entity,System.UInt32)">
+            <summary>足元のプローブ原点からY下方へ地面を探し、面の傾斜を返す。</summary>
+            <returns>上向きの面を検出した場合true。歩行可能かはIsWalkableで判定する。</returns>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.AddForce(Nexus.Managed.Entity,System.Numerics.Vector3)">
+            <summary>Dynamic RigidBodyへ次stepの力（World座標、N）を追加する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.AddImpulse(Nexus.Managed.Entity,System.Numerics.Vector3)">
+            <summary>Dynamic RigidBodyへ次stepの力積（World座標、N s）を追加する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.PhysicsCall(Nexus.Managed.Interop.EntityHandle,Nexus.Managed.PhysicsRequest,System.Boolean)">
+            <summary>既存の所有thread・session・Reload書込検査を通し、同じWorldへ値だけを渡す。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.ReadInput">
+            <summary>全System/Scriptが共有するこのframeの入力を一回のInteropでコピーする。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.ReadGamepads">
+            <summary>4台分の接続・button・analogを一括取得する。XInput user slotは0〜3。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.ReadActions">
+            <summary>全Actionを1回のInteropで取得。未登録名の読み取りはfalse/zero。</summary>
+            <returns>取得時点の入力スナップショット。押下状態や数値はこの値から参照できます。</returns>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.AddMappingContext(System.String,System.Int32)">
+            <summary>次のframeからContextを追加する。高いpriorityが同じ入力を優先する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.PlayAudio(System.String,System.Single,System.Boolean)">
+            <summary>Project相対のPCM/float WAVを再生する。初回だけdefault出力deviceを作る。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.AudioCall(System.UInt32,System.UInt64,System.String,System.Single,System.Boolean)">
+            <summary>Reload cleanupの書込禁止とsession/thread検査を共通利用する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.AssetExists(System.String)">
+            <summary>Project Root内のasset fileの存在を確認する。model/textureの読込は共通Componentの参照から行う。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.RequestLevel(System.String)">
+            <summary>次frame境界でのLevel遷移を要求する。要求受理後の読込失敗はConsoleへ通知し、現行Worldを維持する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.Reference(Nexus.Managed.Entity)">
+            <summary>生成元Worldの永続IDを取得する。別のWorldのEntityは拒否する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.Resolve(Nexus.Managed.EntityReference)">
+            <summary>現在のWorldだけを検索する。未設定・削除済み・別Levelの参照はnull。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameWorld.TimeScale">
+            <summary>0でゲーム時間を停止。0～100。変更は次frameの時間積算から反映。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameWorld.FixedDeltaTime">
+            <summary>物理とOnFixedUpdateの間隔(.001～1秒)。変更は次frameから反映。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.After(System.Double,System.Action,System.Boolean)">
+            <summary>指定秒後に一回実行。0秒も次frame以降。Pause中はunscaled指定でも進まない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameWorld.Every(System.Double,System.Action,System.Boolean)">
+            <summary>指定間隔で実行。遅延時は一frame一回にまとめ、未実行回数を無制限に追跡しない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameScript.Remove">
+            <summary>このScriptだけを解除する。同じEntityの別Scriptは保持する。</summary>
+        </member>
+        <member name="T:Nexus.Managed.ScriptBehaviour">
+            <summary>エンティティにアタッチされるゲームロジックの基底クラスです。</summary>
+        </member>
+        <member name="P:Nexus.Managed.ScriptBehaviour.Lifetime">
+            <summary>停止・Reload時にcancelされる。Task / Threadの終了はOnDestroyで確認する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptBehaviour.TrackResource``1(``0)">
+            <summary>外部event等の購読解除を登録する。Disposeでは待機中workerも終了させる。</summary>
+        </member>
+        <member name="P:Nexus.Managed.ScriptBehaviour.World">
+            <summary>このエンティティが属するゲーム World です。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptBehaviour.OnCreate">
+            <summary>関連付けごとに一度実行する。無効状態でも初期化は行う。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptBehaviour.OnEnable">
+            <summary>有効化時に呼ぶ。OnCreate成功より前には呼ばない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptBehaviour.OnUpdate(System.Single)">
+            <summary>有効なframeだけ更新する。Engine APIはこのthreadから使用する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptBehaviour.OnFixedUpdate(System.Single)">
+            <summary>物理stepの直前に固定秒間隔で呼ぶ。一frameに0回～複数回実行する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptBehaviour.After(System.Double,System.Action,System.Boolean)">
+            <summary>このScriptの破棄・Reloadで自動取消。無効化中も時計が進めば実行する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptBehaviour.OnDisable">
+            <summary>無効化・解除・停止時に、有効だったbehaviourだけを停止する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptBehaviour.OnDestroy">
+            <summary>関連付けを解除する。自前のeventやworkerもここで停止する。破棄済みEntityにはアクセスしない。</summary>
+        </member>
+        <member name="T:Nexus.Managed.ComponentEditorAttribute">
+            <summary>Component Browserの表示ヒント。ゲームの保存IDや実行処理には影響しない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptMetadata.Resolve(System.String)">
+            <summary>正規IDと旧IDを同じ型へ解決し、曖昧な一致を許可しない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptMetadata.#ctor(System.Reflection.Assembly)">
+            <summary>公開条件とIDの衝突を全型で検証する。Runtimeでは既定値用objectを追加生成しない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptMetadata.#ctor(System.Collections.Generic.IEnumerable{System.Reflection.Assembly})">
+            <summary>全ModuleでType ID / Aliasの一意性を検証する。言語別Registryは作らない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptMetadata.Export">
+            <summary>独立したExporter processだけで既定値用objectを作る。Worldやlifecycleは起動しない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptMetadata.Names(System.Collections.Generic.IEnumerable{System.String})">
+            <summary>CLR参照を含まないAliasの値配列を作る。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptMetadata.SourceFiles(System.Type)">
+            <summary>DLLと一致するPortable PDBの宣言文書を値へコピーする。Reader / Streamはこの呼出しで破棄する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptMetadata.Id(System.String)">
+            <summary>Nativeと共通のIDサイズ・制御文字制約を検証する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptMetadata.State(System.String)">
+            <summary>重複キーを含む曖昧な状態を両言語で拒否する。未知のPropertyは削除しない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptMetadata.Validate(System.Text.Json.JsonElement)">
+            <summary>通常のJSON DOM生成では上書きされる重複キーを事前に拒否する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptTypeMetadata.#ctor(System.Type)">
+            <summary>型・Propertyの永続契約を検証して固定する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptTypeMetadata.Restore(System.Object,System.String)">
+            <summary>Bind / OnCreateより前に保存値を適用し、未知値・旧kindを残す。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptTypeMetadata.EnsureCompatible(System.Text.Json.Nodes.JsonObject)">
+            <summary>既知IDとAliasを全て確認し、古いコードで新しい保存契約を暗黙にdowngradeしない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptTypeMetadata.Capture(System.Object,System.String)">
+            <summary>全公開値が取得・検証できた場合だけ新しい状態文字列を返す。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptPropertyMetadata.#ctor(System.Reflection.PropertyInfo,Nexus.Managed.ExposeAttribute)">
+            <summary>accessor・index・init制約と対応型を検証する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptPropertyMetadata.Read(System.Object)">
+            <summary>getterから値をコピーし、nullや非有限値を保存前に拒否する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptPropertyMetadata.Convert(System.Text.Json.Nodes.JsonNode)">
+            <summary>kindに一致する値だけをsetterへ渡し、暗黙の型変更を避ける。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameComponent.Get``1(System.String)">
+            <summary>共通Propertyの値をコピーする。対応型はbool / int / float / string / Vector2～4 / int32 Enum。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameComponent.Set``1(System.String,``0)">
+            <summary>Detailsと同じsetterで検証して反映する。Play Worldへの変更であり、EditorのUndoは作らない。</summary>
+        </member>
+        <member name="T:Nexus.Managed.NativeValueKind">
+            <summary>Public ABIの値種別。任意objectやNative pointerは渡さない。</summary>
+        </member>
+        <member name="T:Nexus.Managed.NativeType">
+            <summary>型付きFacadeの署名。EnumはC++型名に依存しない安定IDを指定する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.NativeType.#ctor(Nexus.Managed.NativeValueKind,System.String)">
+            <summary>型付きFacadeの署名。EnumはC++型名に依存しない安定IDを指定する。</summary>
+        </member>
+        <member name="T:Nexus.Managed.NativeApiException">
+            <summary>Native APIの失敗。未登録・寿命・互換性・Thread違反をstatusで判別できる。</summary>
+        </member>
+        <member name="M:Nexus.Managed.NativeFunction.Refresh">
+            <summary>現在の署名を再照合する。DLL pointerを返さず、異なるVersionへ自動fallbackしない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.NativeFunction.Invoke(Nexus.Managed.NativeValue[])">
+            <summary>一回の同期呼出しで値を渡す。例外を扱うのはFacadeまたはゲームの呼出元。</summary>
+        </member>
+        <member name="T:Nexus.Managed.PhysicsGroundHit">
+            <summary>下向きの地面照会結果。斜面の上限を超えた場合も接触面の値を保持する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.InputState.Down(System.Int32)">
+            <summary>Windows Virtual-Key番号の保持状態。focusがない場合はfalse。</summary>
+        </member>
+        <member name="M:Nexus.Managed.InputState.Released(System.Int32)">
+            <summary>focus喪失時の解除edgeも返す。</summary>
+        </member>
+        <member name="T:Nexus.Managed.InputTriggerEvent">
+            <summary>入力アクションの状態遷移を表すフラグです。</summary>
+        </member>
+        <member name="T:Nexus.Managed.InputActions">
+            <summary>全操作の不変snapshot。同じframeの押下は読むたびに消費しない。</summary>
+        </member>
+        <member name="T:Nexus.Managed.AudioRequest">
+            固定24 byteのheader。可変長UTF-8 pathだけを後ろへ連結する。 
+        </member>
+        <member name="T:Nexus.Managed.ColliderShape">
+            <summary>Triangle MeshはStatic/Kinematic専用。動く複雑な形状はConvexMeshを使う。</summary>
+        </member>
+        <member name="T:Nexus.Managed.CollisionLayers">
+            <summary>32個の衝突レイヤー。両方のColliderのmaskが相手を許可したときだけ衝突する。</summary>
+        </member>
+        <member name="T:Nexus.Managed.GameCollider">
+            <summary>共通ECSのColliderを操作する。Collider単体はStatic、RigidBody併用で運動する。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameCollider.CollisionMask">
+            <summary>旧保存データとの互換用。接触可否には影響しません。Project共通の衝突マトリクスを使用してください。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameCollider.Add(Nexus.Managed.Entity,Nexus.Managed.ColliderShape,System.String)">
+            <summary>形状とmeshを検証して追加する。既存Colliderがある場合も設定する。</summary>
+        </member>
+        <member name="T:Nexus.Managed.EntityReference">
+            <summary>Levelに保存できるEntityの永続参照。未設定はdefault。WorldやNative pointerを保持しない。</summary>
+        </member>
+        <member name="P:Nexus.Managed.EntityReference.IsEmpty">
+            <summary>参照先が設定されていない場合に true を返します。</summary>
+        </member>
+        <member name="M:Nexus.Managed.EntityReference.Resolve(Nexus.Managed.GameWorld)">
+            <summary>参照先を現在のワールドから取得します。</summary>
+            <param name="world">参照先を検索するワールドです。</param>
+            <returns>該当するエンティティ。未設定またはワールド内に存在しない場合は null。</returns>
+        </member>
+        <member name="M:Nexus.Managed.EntityReference.TryResolve(Nexus.Managed.GameWorld,Nexus.Managed.Entity@)">
+            <summary>参照先がワールド内に存在する場合だけ取得します。</summary>
+            <param name="world">参照先を検索するワールドです。</param>
+            <param name="entity">取得したエンティティ。見つからなければ null。</param>
+            <returns>参照先を取得できた場合に true。</returns>
+        </member>
+        <member name="T:Nexus.Managed.ComponentReference">
+            <summary>Entityの永続IDとComponentの安定Type IDを保存する。同じ型の現在のComponentを解決する。</summary>
+        </member>
+        <member name="T:Nexus.Managed.GameTime">
+            <summary>Worldの時計の値コピー。秒単位。固定callback内ではDeltaTimeは固定間隔。</summary>
+        </member>
+        <member name="T:Nexus.Managed.GameTimer">
+            <summary>Disposeで取消すWorld所有のタイマー。callbackはゲーム更新threadで実行する。</summary>
+        </member>
+        <member name="T:Nexus.Managed.GameMath">
+            <summary>System.Numericsの数学型を使うゲーム用補助API。左手系、+Y上/+Z前、row-vector、S*R*T。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameMath.Sin(System.Single)">
+            <summary>三角関数の角度はラジアン。度からの変換はDeg2Radを使う。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameMath.NormalizeSafe(System.Numerics.Vector3,System.Numerics.Vector3)">
+            <summary>ゼロに近い入力にはfallbackを返す。巨大な有限値も長さ計算でoverflowさせない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameMath.EulerDegrees(System.Numerics.Vector3)">
+            <summary>度単位の(X pitch, Y yaw, Z roll)。System.NumericsのYawPitchRoll規則で生成する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameMath.LookRotation(System.Numerics.Vector3,System.Numerics.Vector3)">
+            <summary>ローカル+Zをforwardへ向ける。ゼロ方向や平行なupは曖昧なので拒否する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameMath.TransformVector(System.Numerics.Matrix4x4,System.Numerics.Vector3)">
+            <summary>平行移動を含めず、拡縮を含む線形部分でベクトルを変換する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameMath.TransformNormal(System.Numerics.Matrix4x4,System.Numerics.Vector3)">
+            <summary>逆転置で法線を変換して正規化する。非一様拡縮にも対応する。</summary>
+        </member>
+        <member name="T:Nexus.Managed.DebugLine">
+            <summary>ワールド空間の診断線。Colorは0～1の線形RGBA。</summary>
+        </member>
+        <member name="T:Nexus.Managed.GameDebug">
+            <summary>World所有threadで使う診断API。Stop/Reload後の参照は失効する。呼出しはRelease構成でも有効。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameDebug.LogException(System.Exception)">
+            <summary>型名・message・stack trace・inner exceptionをEngineのErrorログへ送る。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameDebug.Assert(System.Boolean,System.String)">
+            <summary>falseならErrorログへ記録してfalseを返す。実行の停止や例外送出は行わない。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameDebug.DrawLines(System.Collections.Generic.IReadOnlyList{Nexus.Managed.DebugLine},System.Single)">
+            <summary>1要求64線、Scene全体1024線。duration=0は抽出された次のゲーム更新まで表示する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameDebug.DrawBox(System.Numerics.Vector3,System.Numerics.Vector3,System.Numerics.Quaternion,System.Numerics.Vector4,System.Single,System.Boolean)">
+            <summary>Boxのsizeは全幅。center/rotationはワールド空間で指定する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameDebug.DrawSphere(System.Numerics.Vector3,System.Single,System.Numerics.Vector4,System.Single,System.Boolean,System.Int32)">
+            <summary>3つの大円で球を描く。segmentsは1円あたり3～21。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameDebug.Clear">
+            <summary>同じWorld内でも、このManaged sessionから登録した線だけを消す。</summary>
+        </member>
+    </members>
+</doc>

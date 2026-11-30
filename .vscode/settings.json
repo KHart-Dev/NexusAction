@@ -1,0 +1,13 @@
+{
+    "dotnet.defaultSolution":  ".vscode/NexusScripts.sln",
+    "dotnet.server.useOmnisharp":  false,
+    "dotnet.backgroundAnalysis.compilerDiagnosticsScope":  "openFiles",
+    "editor.renderValidationDecorations":  "on",
+    "[csharp]":  {
+                     "editor.suggestOnTriggerCharacters":  true,
+                     "editor.quickSuggestions":  {
+                                                     "other":  "on"
+                                                 }
+                 },
+    "dotnet.preferCSharpExtension":  true
+}
