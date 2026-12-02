@@ -2,9 +2,17 @@
   "engine": {
     "association": "installed",
     "id": "nexus",
-    "version": "1.8.5"
+    "version": "1.9.1"
   },
   "modules": [
+    {
+      "dependencies": [],
+      "id": "MicrocontrollerInput",
+      "language": "Cpp",
+      "name": "MicrocontrollerInput",
+      "path": "Source/MicrocontrollerInput",
+      "type": "Game"
+    },
     {
       "dependencies": [],
       "id": "ManagedGameplay",

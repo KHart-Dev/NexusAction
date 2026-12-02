@@ -1,4 +1,5 @@
 using Nexus.Managed;
+using System.ComponentModel;
 using System.Numerics;
 using System.Runtime.Versioning;
 
@@ -9,55 +10,117 @@ namespace NexusGameScripts.MManagedGameplay;
 [ScriptType("ManagedGameplay.behaviours.PlayerMove")]
 public sealed class PlayerMove : ScriptBehaviour
 {
-    // 状態を保持するフィールドや、エディタで編集するプロパティをここに追加します。
-    // 例: [Expose(Id = "speed", Label = "Speed")]
-    //     public float Speed { get; set; } = 5.0f;
+
+    // Property ===========================================//
+    // 移動速度
     [Expose(Id = "moveSpeed",Label = "MoveSpeed")]
     public float MoveSpeed{get;set;} = 5.0f;
+    
+    // animationのためのコンポーネント
+    private GameComponent? locomotion;
+    private bool? wasMoving;
 
-    // この関連付けのインスタンスが作られたときに一度呼ばれます。無効状態でも呼ばれます。
-    // 初期値の準備や参照の取得を書きます。コンストラクターではEntity/Worldを操作しないでください。
-    // リロードで新しいインスタンスを作るときにも呼ばれます。
+    // 移動方向のためのカメラ
+    [Expose(Id = "cameraEntity",Label = "CameraEntity")]
+    public EntityReference CameraEntity {get;set;}
+
+
+    //  Method ===========================================//
+    
+    // 開始時処理
     protected override void OnCreate()
     {
-        // ここに初期化処理を書きます。例: Debug.Log("開始しました");
-    }
-
-    // OnCreateの後、有効になったときに呼ばれます。再び有効にした場合にも呼ばれます。
-    // OnDisableで解除するイベント購読や、動作再開の処理を書きます。
-    protected override void OnEnable()
-    {
-        // ここに有効化時の処理を書きます。
+        Entity.TryGetComponent("SkeletalAnimation",out locomotion);
     }
 
     // 有効な間、ゲーム更新ごとに呼ばれます。Pause中は呼ばれません。
     // deltaTimeは前回の更新からのゲーム時間（秒）です。移動量は「毎秒の速度 * deltaTime」で計算します。
     protected override void OnUpdate(float deltaTime)
     {
-        // ここに入力、移動、ゲームルールなどの毎回の処理を書きます。
-        // Entity.Transformは値のコピーです。変更後はEntity.Transformへ書き戻してください。
-        // Engine APIはこの所有スレッドから呼びます。Task.Runなどの中から呼ばないでください。
+        var actions = World.ReadActions();
+        var move = actions.Vector2("PlayerMove");
+
+       if(!Entity.TryGetTransform(out var transform))
+        {
+            return;
+        }
+
+        //============================================================
+        // カメラ
+        //============================================================
+        // カメラのEntityを取得
+        var camera = CameraEntity.Resolve(World);
+
+        // EntityとTransformの有効性を確認
+        if (camera == null ||
+            !camera.TryGetTransform(out var cameraTransform))
+        {
+            Debug.LogWarning("Camera is invalid.");
+            return;
+        }
+
+        // カメラの前方ベクトルを取得
+        Vector3 cameraForward = Vector3.Normalize(Vector3.Transform(Vector3.UnitZ, cameraTransform.Rotation));
+        // y成分を除去
+        cameraForward.Y = 0;
+
+        Vector3 cameraRight = Vector3.Cross( Vector3.UnitY,cameraForward);
+
+        // ゼロベクトルチェック
+        if (cameraForward.LengthSquared() < 0.0001f)
+        {
+            Debug.LogWarning("Camera forward vector is too small.");
+            return;
+        }
+
+        //正規化
+        cameraForward = Vector3.Normalize(cameraForward);
+
+        //============================================================
+        // 位置の更新
+        //============================================================
+        //　移動方向を取得して移動している場合フラグを立てる
+        Vector3 direction = cameraForward * move.Y +cameraRight * move.X;
+        bool hasDirection = direction.LengthSquared() > 0.000001f;
+
+       // 斜め移動時の速度増加を防止
+        if (direction.LengthSquared() > 1.0f)
+        {
+            direction = Vector3.Normalize(direction);
+        }
+
+        // 移動処理
+        transform.Translation +=
+            direction * MoveSpeed * deltaTime;
+
+        Entity.Transform = transform;
+
+        //============================================================
+        // 回転
+        //============================================================
+        if(hasDirection)
+        {
+            PlayerRotate.FaceDirection(Entity, direction);
+        }
+
+        //============================================================
+        // アニメーション
+        //============================================================
+        UpdateMoveAnimation(hasDirection);
     }
 
-    // 物理計算の直前に固定間隔で呼ばれます。一frame内で0回～複数回です。
-    // Rigidbodyへの力・速度変更など、物理に関係する処理を書きます。
-    protected override void OnFixedUpdate(float fixedDeltaTime)
+     // publicメソッド ===========================================//
+     private void UpdateMoveAnimation(bool isMoving)
     {
-        // fixedDeltaTimeは物理stepの秒数です。毎frameの入力/UI処理はOnUpdateへ書きます。
-    }
+        if(locomotion == null || wasMoving == isMoving)
+        {
+            return;
+        }
 
-    // 有効だったスクリプトが無効化・解除・停止されるときに呼ばれます。
-    // OnEnableで始めた購読や継続処理を止めます。再有効化できる状態を残してください。
-    protected override void OnDisable()
-    {
-        // ここに無効化時の処理を書きます。
-    }
+        locomotion.Set("controllerParameters",isMoving
+        ? "{\"Moving\":true}"
+        :"{\"Moving\":false}");
 
-    // 関連付けの解除、停止、リロードなどで、このインスタンスを終了するときに呼ばれます。
-    // 自分で作った資源やイベント購読を解放し、Task/Threadが残らないようにします。
-    // Entityが既に破棄されている場合があります。終了処理からEntity/Worldを変更しないでください。
-    protected override void OnDestroy()
-    {
-        // ここに最終的な後片付けを書きます。
+        wasMoving = isMoving;
     }
 }

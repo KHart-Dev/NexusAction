@@ -1,0 +1,53 @@
+URL: https://github.com/wjwwood/serial/commit/69e0372cf0d3796e84ce9a09aff1d74496f68720
+
+Local modifications:
+
+--- a/src/impl/list_ports/list_ports_osx.cc
++++ b/src/impl/list_ports/list_ports_osx.cc
+@@ -217,7 +217,7 @@
+     mach_port_t master_port;
+     kern_return_t kern_result;
+
+-    kern_result = IOMasterPort(MACH_PORT_NULL, &master_port);
++    kern_result = IOMainPort(MACH_PORT_NULL, &master_port);
+
+     if(kern_result != KERN_SUCCESS)
+         return devices_found;
+
+--- a/src/impl/win.cc
++++ b/src/impl/win.cc
+@@ -366,7 +366,12 @@
+ string
+ Serial::SerialImpl::getPort () const
+ {
+-  return string(port_.begin(), port_.end());
++  string port;
++  port.reserve(port_.size());
++  for (wchar_t c : port_) {
++    port.push_back(static_cast<char>(c));
++  }
++  return port;
+ }
+
+ void
+
+--- a/src/serial.cc
++++ b/src/serial.cc
+@@ -137,7 +137,7 @@
+   try {
+     bytes_read = this->pimpl_->read (buffer_, size);
+   }
+-  catch (const std::exception &e) {
++  catch (const std::exception &) {
+     delete[] buffer_;
+     throw;
+   }
+@@ -156,7 +156,7 @@
+   try {
+     bytes_read = this->pimpl_->read (buffer_, size);
+   }
+-  catch (const std::exception &e) {
++  catch (const std::exception &) {
+     delete[] buffer_;
+     throw;
+   }

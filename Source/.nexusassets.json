@@ -1,15 +1,25 @@
 {
   "aliases": {
+    "managedgameplay/camera/followcamera.cs": "60341ded-19ff-4bb9-a26e-3645f3392028",
     "managedgameplay/player/playercontroller.cs": "2dc2109a-8089-4c74-b97c-22772bdbaa25",
     "managedgameplay/player/playermove.cs": "f1ad9e95-e393-4d17-ac64-af20251a897e",
+    "managedgameplay/player/playerrotate.cs": "50a6182f-18f6-4702-83c1-2003c336b883",
+    "managedgameplay/player/playerrotation.cs": "fccc6164-d3e6-4e6a-b92c-808727723506",
     "managedgameplay/playercontroller.cs": "2dc2109a-8089-4c74-b97c-22772bdbaa25",
-    "managedgameplay/playermove.cs": "aafa8c91-556b-4f31-8542-ba6a865bb821"
+    "managedgameplay/playermove.cs": "aafa8c91-556b-4f31-8542-ba6a865bb821",
+    "managedgameplay/playerrotate.cs": "5e582c48-6b8b-4dbb-bb6c-d3ba55f5c79d",
+    "microcontrollerinput/microcontrollerinput.cpp": "2cc4a454-6cdb-4233-bdd6-6633e46204cc"
   },
   "assets": {
     "02dd394c-ee52-434e-bbc0-0887b61e75a3": "ManagedGameplay/Player/PlayerMove.cs",
+    "2cc4a454-6cdb-4233-bdd6-6633e46204cc": "MicrocontrollerInput/MicrocontrollerInput.cpp",
     "2dc2109a-8089-4c74-b97c-22772bdbaa25": "ManagedGameplay/Player/PlayerController.cs",
+    "50a6182f-18f6-4702-83c1-2003c336b883": "ManagedGameplay/Player/PlayerRotate.cs",
+    "5e582c48-6b8b-4dbb-bb6c-d3ba55f5c79d": "ManagedGameplay/Player/PlayerRotate.cs",
+    "60341ded-19ff-4bb9-a26e-3645f3392028": "ManagedGameplay/Camera/FollowCamera.cs",
     "aafa8c91-556b-4f31-8542-ba6a865bb821": "ManagedGameplay/Player/PlayerMove.cs",
-    "f1ad9e95-e393-4d17-ac64-af20251a897e": "ManagedGameplay/Player/PlayerMove.cs"
+    "f1ad9e95-e393-4d17-ac64-af20251a897e": "ManagedGameplay/Player/PlayerMove.cs",
+    "fccc6164-d3e6-4e6a-b92c-808727723506": "ManagedGameplay/Player/PlayerRotation.cs"
   },
   "version": 1
 }

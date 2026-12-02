@@ -1,0 +1,50 @@
+{
+  "mappings": [
+    {
+      "action": "asset://d4ebb369-1971-439f-8728-a9b15ef3c199",
+      "code": 87,
+      "modifiers": [],
+      "scale": [
+        0.0,
+        1.0
+      ],
+      "slot": 0,
+      "source": 0
+    },
+    {
+      "action": "asset://d4ebb369-1971-439f-8728-a9b15ef3c199",
+      "code": 65,
+      "modifiers": [],
+      "scale": [
+        -1.0,
+        0.0
+      ],
+      "slot": 0,
+      "source": 0
+    },
+    {
+      "action": "asset://d4ebb369-1971-439f-8728-a9b15ef3c199",
+      "code": 83,
+      "modifiers": [],
+      "scale": [
+        0.0,
+        -1.0
+      ],
+      "slot": 0,
+      "source": 0
+    },
+    {
+      "action": "asset://d4ebb369-1971-439f-8728-a9b15ef3c199",
+      "code": 68,
+      "modifiers": [],
+      "scale": [
+        1.0,
+        0.0
+      ],
+      "slot": 0,
+      "source": 0
+    }
+  ],
+  "name": "IMC_PlayerMove",
+  "version": 1
+}

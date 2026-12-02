@@ -1,0 +1,73 @@
+{
+  "entry": "Idle",
+  "parameters": [
+    {
+      "name": "Moving",
+      "type": "Bool",
+      "value": 0.0
+    }
+  ],
+  "states": [
+    {
+      "asset": "asset://73c9cf01-75fe-44de-81eb-37a5ad01883d",
+      "blend": "Clip",
+      "loop": true,
+      "motions": [],
+      "name": "Idle",
+      "parameterX": "Speed",
+      "parameterY": "Direction",
+      "position": [
+        75.0,
+        14.0
+      ],
+      "speed": 1.0
+    },
+    {
+      "asset": "asset://296e5200-b180-46a0-86df-795d6690f599",
+      "blend": "Clip",
+      "loop": true,
+      "motions": [],
+      "name": "Walk",
+      "parameterX": "Speed",
+      "parameterY": "Direction",
+      "position": [
+        285.0,
+        12.0
+      ],
+      "speed": 1.0
+    }
+  ],
+  "transitions": [
+    {
+      "conditions": [
+        {
+          "operation": "True",
+          "parameter": "Moving",
+          "value": 0.0
+        }
+      ],
+      "duration": 0.15000000596046448,
+      "exitTime": 1.0,
+      "from": "Idle",
+      "hasExitTime": false,
+      "offset": 0.0,
+      "to": "Walk"
+    },
+    {
+      "conditions": [
+        {
+          "operation": "False",
+          "parameter": "Moving",
+          "value": 0.0
+        }
+      ],
+      "duration": 0.15000000596046448,
+      "exitTime": 1.0,
+      "from": "Walk",
+      "hasExitTime": false,
+      "offset": 0.0,
+      "to": "Idle"
+    }
+  ],
+  "version": 1
+}

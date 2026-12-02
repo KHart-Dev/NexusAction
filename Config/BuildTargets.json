@@ -4,6 +4,7 @@
     "editorProject":  "GameEditor.vcxproj",
     "runtimeExecutable":  "Build/Bin/x64/{configuration}/GameRuntime.exe",
     "editorExecutable":  "Build/Bin/x64/{configuration}/GameEditor.exe",
+    "nativeModule":  "Build/Bin/x64/{configuration}/Game.dll",
     "managedRuntime":  "Mono",
     "gameScripts":  "Build/Bin/x64/{configuration}/Managed/GameScripts.dll",
     "managedBootstrap":  "Build/Bin/x64/{configuration}/Managed/Nexus.Managed.Bootstrap.dll"
