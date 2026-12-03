@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <Optimize Condition="'$(Configuration)' != 'Release'">false</Optimize>
+    <AssemblySearchPath_UseCandidateAssemblyFiles>false</AssemblySearchPath_UseCandidateAssemblyFiles>
+    <BaseIntermediateOutputPath Condition="'$(NexusManagedIntermediateRoot)' == ''">$(MSBuildThisFileDirectory)Intermediate/Managed/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(DesignTimeBuild)' == 'true' And '$(NexusManagedApiPath)' == ''">
+    <NexusManagedApiPath Condition="Exists('$(MSBuildThisFileDirectory)Build/Bin/x64/$(Configuration)/Managed/Nexus.Managed.dll')">$(MSBuildThisFileDirectory)Build/Bin/x64/$(Configuration)/Managed/Nexus.Managed.dll</NexusManagedApiPath>
+    <NexusManagedApiPath Condition="'$(NexusManagedApiPath)' == ''">$(MSBuildThisFileDirectory)SDK/Managed/Nexus.Managed.dll</NexusManagedApiPath>
+  </PropertyGroup>
+</Project>

@@ -1,5 +1,0 @@
-C:\MyProject\NexusAction\obj\Debug\net48\GameScripts.csproj.AssemblyReference.cache
-C:\MyProject\NexusAction\obj\Debug\net48\GameScripts.GeneratedMSBuildEditorConfig.editorconfig
-C:\MyProject\NexusAction\obj\Debug\net48\GameScripts.AssemblyInfoInputs.cache
-C:\MyProject\NexusAction\obj\Debug\net48\GameScripts.AssemblyInfo.cs
-C:\MyProject\NexusAction\obj\Debug\net48\GameScripts.csproj.CoreCompileInputs.cache

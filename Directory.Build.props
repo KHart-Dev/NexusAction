@@ -1,1 +1,15 @@
-<Project><PropertyGroup Condition="'$(MSBuildProjectExtension)'=='.csproj'"><AssemblySearchPath_UseCandidateAssemblyFiles>false</AssemblySearchPath_UseCandidateAssemblyFiles></PropertyGroup><PropertyGroup><NexusManagedRuntime Condition="'$(NexusManagedRuntime)'==''">Mono</NexusManagedRuntime></PropertyGroup><PropertyGroup Label="NexusManagedIntermediate" Condition="'$(MSBuildProjectExtension)'=='.csproj' and '$(NexusManagedIntermediateRoot)'!=''"><BaseIntermediateOutputPath>$(NexusManagedIntermediateRoot)$(MSBuildProjectName)/</BaseIntermediateOutputPath><MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath></PropertyGroup><Import Project="Nexus.CSharp.props" /></Project>
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <AssemblySearchPath_UseCandidateAssemblyFiles>false</AssemblySearchPath_UseCandidateAssemblyFiles>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NexusManagedRuntime Condition="'$(NexusManagedRuntime)' == ''">Mono</NexusManagedRuntime>
+  </PropertyGroup>
+  <PropertyGroup Label="NexusManagedIntermediate" Condition="'$(MSBuildProjectExtension)' == '.csproj' And '$(NexusManagedIntermediateRoot)' != ''">
+    <BaseIntermediateOutputPath>$(NexusManagedIntermediateRoot)$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+  <Import Project="Nexus.CSharp.Portable.props" Condition="Exists('Nexus.CSharp.Portable.props')" />
+  <!-- Keep the SDK's import so its workspace generator does not append an unconditional one. -->
+  <Import Project="Nexus.CSharp.props" Condition="!Exists('Nexus.CSharp.Portable.props') And Exists('Nexus.CSharp.props')" />
+</Project>
