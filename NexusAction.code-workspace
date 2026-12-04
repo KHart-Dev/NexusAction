@@ -1,0 +1,136 @@
+{
+  "folders": [
+    {
+      "name": "NexusAction",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "dotnet.defaultSolution": ".vscode/NexusScripts.sln",
+    "dotnet.server.useOmnisharp": false,
+    "editor.renderValidationDecorations": "on",
+    "[csharp]": {
+      "editor.suggestOnTriggerCharacters": true,
+      "editor.quickSuggestions": {
+        "other": "on"
+      }
+    },
+    "dotnet.preferCSharpExtension": true,
+    "dotnet.backgroundAnalysis.compilerDiagnosticsScope": "openFiles"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-dotnettools.csharp",
+      "ms-vscode.mono-debug"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "port": 55555,
+        "request": "attach",
+        "name": "Nexus: Attach C# (Mono)",
+        "type": "mono",
+        "address": "127.0.0.1"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Nexus: Build Editor",
+        "problemMatcher": [
+          "$msCompile"
+        ],
+        "command": "powershell.exe",
+        "type": "process",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder:NexusAction}/.vscode/Invoke-NexusTask.ps1",
+          "-Action",
+          "Build",
+          "-ProjectFile",
+          "${workspaceFolder:NexusAction}/NexusAction.nxproject",
+          "-Configuration",
+          "Release"
+        ],
+        "group": "build"
+      },
+      {
+        "label": "Nexus: Build Runtime",
+        "problemMatcher": [
+          "$msCompile"
+        ],
+        "command": "powershell.exe",
+        "type": "process",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder:NexusAction}/.vscode/Invoke-NexusTask.ps1",
+          "-Action",
+          "Build",
+          "-ProjectFile",
+          "${workspaceFolder:NexusAction}/NexusAction.nxproject",
+          "-Configuration",
+          "Release",
+          "-Kind",
+          "Runtime"
+        ],
+        "group": "build"
+      },
+      {
+        "label": "Nexus: Start Editor for C# Debug",
+        "problemMatcher": [],
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder:NexusAction}/.vscode/Invoke-NexusTask.ps1",
+          "-Action",
+          "Debug",
+          "-ProjectFile",
+          "${workspaceFolder:NexusAction}/NexusAction.nxproject",
+          "-Configuration",
+          "Release",
+          "-DebugPort",
+          "55555"
+        ],
+        "type": "process",
+        "dependsOn": "Nexus: Build Editor"
+      },
+      {
+        "label": "Nexus: Start Runtime for C# Debug",
+        "problemMatcher": [],
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder:NexusAction}/.vscode/Invoke-NexusTask.ps1",
+          "-Action",
+          "Debug",
+          "-ProjectFile",
+          "${workspaceFolder:NexusAction}/NexusAction.nxproject",
+          "-Configuration",
+          "Release",
+          "-DebugPort",
+          "55555",
+          "-Kind",
+          "Runtime"
+        ],
+        "type": "process",
+        "dependsOn": "Nexus: Build Runtime"
+      }
+    ]
+  }
+}

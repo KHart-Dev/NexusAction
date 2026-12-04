@@ -2,8 +2,14 @@
 /Intermediate/
 /Cache/
 /Generated/
+/bin/
+/obj/
+/.nexus.deployment.lock
+/.nexus.modules.lock
 /.vs/
 *.user
 /Nexus.Engine.local.props
 /.nexus-preview/ProjectThumbnail.png
 /.nexus-preview/LastLaunch.txt
+/Nexus.CSharp.code-workspace
+/Nexus.CSharp.props
