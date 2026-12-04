@@ -1,0 +1,50 @@
+{
+  "mappings": [
+    {
+      "action": "asset://2ce216f6-acbd-4be6-b54b-e1f8876a453e",
+      "code": 76,
+      "modifiers": [],
+      "scale": [
+        1.0,
+        0.0
+      ],
+      "slot": 0,
+      "source": 0
+    },
+    {
+      "action": "asset://2ce216f6-acbd-4be6-b54b-e1f8876a453e",
+      "code": 73,
+      "modifiers": [],
+      "scale": [
+        0.0,
+        1.0
+      ],
+      "slot": 0,
+      "source": 0
+    },
+    {
+      "action": "asset://2ce216f6-acbd-4be6-b54b-e1f8876a453e",
+      "code": 74,
+      "modifiers": [],
+      "scale": [
+        -1.0,
+        0.0
+      ],
+      "slot": 0,
+      "source": 0
+    },
+    {
+      "action": "asset://2ce216f6-acbd-4be6-b54b-e1f8876a453e",
+      "code": 75,
+      "modifiers": [],
+      "scale": [
+        0.0,
+        -1.0
+      ],
+      "slot": 0,
+      "source": 0
+    }
+  ],
+  "name": "IMC_CameraRotate",
+  "version": 1
+}

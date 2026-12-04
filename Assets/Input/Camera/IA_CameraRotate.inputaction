@@ -1,0 +1,14 @@
+{
+  "consumeInput": true,
+  "displayName": "CameraRotate",
+  "modifiers": [],
+  "name": "IA_CameraRotate",
+  "trigger": {
+    "chord": "",
+    "kind": 0,
+    "seconds": 0.5,
+    "threshold": 0.5
+  },
+  "type": 2,
+  "version": 1
+}

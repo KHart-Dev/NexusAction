@@ -7,6 +7,7 @@
     "settings":  {
                      "dotnet.defaultSolution":  ".vscode/NexusScripts.sln",
                      "dotnet.server.useOmnisharp":  false,
+                     "dotnet.backgroundAnalysis.compilerDiagnosticsScope":  "openFiles",
                      "editor.renderValidationDecorations":  "on",
                      "[csharp]":  {
                                       "editor.suggestOnTriggerCharacters":  true,
@@ -49,13 +50,37 @@
                                                  "-ExecutionPolicy",
                                                  "Bypass",
                                                  "-File",
-                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.1-Release\\SDK\\Tools\\Project\\Build-Game.ps1",
+                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.2-Release\\SDK\\Tools\\Project\\Build-Game.ps1",
                                                  "-ProjectFile",
-                                                 "C:\\MyProject\\NexusAction\\NexusAction.nxproject",
+                                                 "${workspaceFolder}/NexusAction.nxproject",
                                                  "-EngineManifest",
-                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.1-Release\\NexusEngine.nxengine",
+                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.2-Release\\NexusEngine.nxengine",
                                                  "-Configuration",
                                                  "Release"
+                                             ],
+                                    "group":  "build"
+                                },
+                                {
+                                    "label":  "Nexus: Build Runtime",
+                                    "problemMatcher":  [
+                                                           "$msCompile"
+                                                       ],
+                                    "command":  "powershell.exe",
+                                    "type":  "process",
+                                    "args":  [
+                                                 "-NoProfile",
+                                                 "-ExecutionPolicy",
+                                                 "Bypass",
+                                                 "-File",
+                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.2-Release\\SDK\\Tools\\Project\\Build-Game.ps1",
+                                                 "-ProjectFile",
+                                                 "${workspaceFolder}/NexusAction.nxproject",
+                                                 "-EngineManifest",
+                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.2-Release\\NexusEngine.nxengine",
+                                                 "-Configuration",
+                                                 "Release",
+                                                 "-Kind",
+                                                 "Runtime"
                                              ],
                                     "group":  "build"
                                 },
@@ -65,22 +90,23 @@
 
                                                        ],
                                     "command":  "powershell.exe",
+                                    "type":  "process",
                                     "args":  [
                                                  "-NoProfile",
                                                  "-ExecutionPolicy",
                                                  "Bypass",
                                                  "-File",
-                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.1-Release\\SDK\\Tools\\Project\\Start-CSharpDebug.ps1",
+                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.2-Release\\SDK\\Tools\\Project\\Start-CSharpDebug.ps1",
                                                  "-ProjectFile",
-                                                 "C:\\MyProject\\NexusAction\\NexusAction.nxproject",
+                                                 "${workspaceFolder}/NexusAction.nxproject",
                                                  "-EngineManifest",
-                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.1-Release\\NexusEngine.nxengine",
+                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.2-Release\\NexusEngine.nxengine",
                                                  "-Configuration",
                                                  "Release",
                                                  "-DebugPort",
                                                  "55555"
                                              ],
-                                    "type":  "process"
+                                    "dependsOn":  "Nexus: Build Editor"
                                 },
                                 {
                                     "label":  "Nexus: Start Runtime for C# Debug",
@@ -88,16 +114,17 @@
 
                                                        ],
                                     "command":  "powershell.exe",
+                                    "type":  "process",
                                     "args":  [
                                                  "-NoProfile",
                                                  "-ExecutionPolicy",
                                                  "Bypass",
                                                  "-File",
-                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.1-Release\\SDK\\Tools\\Project\\Start-CSharpDebug.ps1",
+                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.2-Release\\SDK\\Tools\\Project\\Start-CSharpDebug.ps1",
                                                  "-ProjectFile",
-                                                 "C:\\MyProject\\NexusAction\\NexusAction.nxproject",
+                                                 "${workspaceFolder}/NexusAction.nxproject",
                                                  "-EngineManifest",
-                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.1-Release\\NexusEngine.nxengine",
+                                                 "C:\\Users\\0te06\\AppData\\Local\\NexusEngine\\Versions\\nexus-1.9.2-Release\\NexusEngine.nxengine",
                                                  "-Configuration",
                                                  "Release",
                                                  "-DebugPort",
@@ -105,7 +132,7 @@
                                                  "-Kind",
                                                  "Runtime"
                                              ],
-                                    "type":  "process"
+                                    "dependsOn":  "Nexus: Build Runtime"
                                 }
                             ]
               }

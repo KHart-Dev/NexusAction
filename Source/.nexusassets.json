@@ -1,5 +1,6 @@
 {
   "aliases": {
+    "managedgameplay/camera/camerarotate.cs": "acc9a709-1262-4dbb-8f6f-7c7e3b1c640b",
     "managedgameplay/camera/followcamera.cs": "60341ded-19ff-4bb9-a26e-3645f3392028",
     "managedgameplay/player/playercontroller.cs": "2dc2109a-8089-4c74-b97c-22772bdbaa25",
     "managedgameplay/player/playermove.cs": "f1ad9e95-e393-4d17-ac64-af20251a897e",
@@ -18,6 +19,7 @@
     "5e582c48-6b8b-4dbb-bb6c-d3ba55f5c79d": "ManagedGameplay/Player/PlayerRotate.cs",
     "60341ded-19ff-4bb9-a26e-3645f3392028": "ManagedGameplay/Camera/FollowCamera.cs",
     "aafa8c91-556b-4f31-8542-ba6a865bb821": "ManagedGameplay/Player/PlayerMove.cs",
+    "acc9a709-1262-4dbb-8f6f-7c7e3b1c640b": "ManagedGameplay/Camera/CameraRotate.cs",
     "f1ad9e95-e393-4d17-ac64-af20251a897e": "ManagedGameplay/Player/PlayerMove.cs",
     "fccc6164-d3e6-4e6a-b92c-808727723506": "ManagedGameplay/Player/PlayerRotation.cs"
   },

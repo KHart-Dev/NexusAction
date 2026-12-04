@@ -4,11 +4,20 @@
         <name>Nexus.Managed</name>
     </assembly>
     <members>
+        <member name="T:System.Diagnostics.CodeAnalysis.NotNullWhenAttribute">
+            <summary>net48のコンパイラにTryGetComponent成功時の非null契約を伝える。</summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.NotNullWhenAttribute.#ctor(System.Boolean)">
+            <summary>net48のコンパイラにTryGetComponent成功時の非null契約を伝える。</summary>
+        </member>
         <member name="T:Nexus.Managed.Entity">
             <summary>セッション内のエンティティとそのコンポーネントにアクセスするハンドルです。</summary>
         </member>
         <member name="M:Nexus.Managed.Entity.HasComponent(System.String)">
             <summary>Reflectionの安定Type IDで現在のComponentの有無を確認する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.Entity.TryGetComponent``1(``0@)">
+            <summary>型の安定 ID でコンポーネントを取得する。ネイティブポインターは保持しない。</summary>
         </member>
         <member name="M:Nexus.Managed.Entity.AddComponent(System.String)">
             <summary>既存Sceneへ既定値で追加する。必須Component / Scriptは専用APIを使う。</summary>
@@ -141,6 +150,9 @@
         <member name="M:Nexus.Managed.GameWorld.RequestLevel(System.String)">
             <summary>次frame境界でのLevel遷移を要求する。要求受理後の読込失敗はConsoleへ通知し、現行Worldを維持する。</summary>
         </member>
+        <member name="M:Nexus.Managed.GameWorld.Instantiate(Nexus.Managed.PrefabReference,System.Nullable{Nexus.Managed.LocalTransform},Nexus.Managed.Entity)">
+            <summary>Prefabを生成し、配置先のルートEntityを返します。未指定のTransformはアセットの値を使います。</summary>
+        </member>
         <member name="M:Nexus.Managed.GameWorld.Reference(Nexus.Managed.Entity)">
             <summary>生成元Worldの永続IDを取得する。別のWorldのEntityは拒否する。</summary>
         </member>
@@ -195,6 +207,20 @@
         <member name="M:Nexus.Managed.ScriptBehaviour.OnDestroy">
             <summary>関連付けを解除する。自前のeventやworkerもここで停止する。破棄済みEntityにはアクセスしない。</summary>
         </member>
+        <member name="M:Nexus.Managed.ScriptBehaviour.BindInputAction(Nexus.Managed.InputActionReference,Nexus.Managed.InputTriggerEvent,System.Action{Nexus.Managed.InputActions})">
+            <summary>OnEnable で登録すると、有効な更新ごとに一致する入力イベントを通知する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptBehaviour.BindAnimationNotify(System.Action{System.String})">
+            <summary>この Entity のアニメーション通知を購読する。OnEnable で登録する。</summary>
+            <param name="callback">次回のスクリプト更新時に、マーカーの名前を受け取る。</param>
+            <returns>購読を個別に解除するハンドル。無効化・破棄・リロード時にも自動解除される。</returns>
+        </member>
+        <member name="M:Nexus.Managed.ExposeAttribute.#ctor(System.String,System.String)">
+            <summary>保存IDを指定する。表示名を省略すると保存IDを表示する。</summary>
+        </member>
+        <member name="T:Nexus.Managed.ReadOnlyInInspectorAttribute">
+            <summary>保存とランタイムでの代入を許可したまま、Detailsでの編集を無効にする。</summary>
+        </member>
         <member name="T:Nexus.Managed.ComponentEditorAttribute">
             <summary>Component Browserの表示ヒント。ゲームの保存IDや実行処理には影響しない。</summary>
         </member>
@@ -230,6 +256,9 @@
         </member>
         <member name="M:Nexus.Managed.ScriptTypeMetadata.Restore(System.Object,System.String)">
             <summary>Bind / OnCreateより前に保存値を適用し、未知値・旧kindを残す。</summary>
+        </member>
+        <member name="M:Nexus.Managed.ScriptTypeMetadata.RestoreChanged(System.Object,System.String,System.String)">
+            <summary>実行中は最後に通知したsnapshotとの差分だけを反映する。</summary>
         </member>
         <member name="M:Nexus.Managed.ScriptTypeMetadata.EnsureCompatible(System.Text.Json.Nodes.JsonObject)">
             <summary>既知IDとAliasを全て確認し、古いコードで新しい保存契約を暗黙にdowngradeしない。</summary>
@@ -273,6 +302,163 @@
         <member name="T:Nexus.Managed.PhysicsGroundHit">
             <summary>下向きの地面照会結果。斜面の上限を超えた場合も接触面の値を保持する。</summary>
         </member>
+        <member name="T:Nexus.Managed.GameAnimation">
+            <summary>ネイティブランタイムで評価されるアニメーションの共通再生操作。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.PlaybackSpeed">
+            <summary>基準の再生速度を取得または設定する。負の値は逆再生。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.Loop">
+            <summary>直接再生するクリップのループ設定を取得または変更する。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.IsPlaying">
+            <summary>ランタイムに対して再生を要求している場合に true。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.IsPaused">
+            <summary>Pause で一時停止している場合に true。停止や再生完了は IsFinished と合わせて判定する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.Play">
+            <summary>現在の再生位置から再生を開始する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.Pause">
+            <summary>時計を進めず、現在の位置を保持する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.Resume">
+            <summary>一時停止した位置から再開する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.Stop">
+            <summary>停止して再生位置を先頭へ戻す。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.Restart">
+            <summary>先頭へ戻して再生する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.PlayClip(System.String)">
+            <summary>クリップを先頭から直接再生し、コントローラーの自動遷移を停止する。</summary>
+            <param name="asset">アセットルートからのクリップ相対パス。</param>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.PlayState(System.String)">
+            <summary>割り当て済みコントローラーのステートを先頭から再生し、自動遷移を再開する。</summary>
+            <param name="name">コントローラーに定義したステート名。</param>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.SetTime(System.Single)">
+            <summary>指定した独立経過秒へ移動する。再生要求は維持する。</summary>
+            <param name="seconds">再生開始を基準とする、速度適用前の経過秒。</param>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.SetNormalizedTime(System.Single)">
+            <summary>等速の直接 Clip 再生を指定した正規化位置へ移す。遷移中や速度カーブ付きの再生ではエラー。</summary>
+            <param name="position">クリップ先頭を 0、終端を 1 とする位置。ループ時の 1 は次の周回の始点。</param>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.UseController">
+            <summary>割り当て済みのコントローラーへ制御を戻し、Entry から再生する。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.IsFinished">
+            <summary>ループなしの直接再生が終端に達した場合に true。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.CurrentTime">
+            <summary>直接再生中はクリップ時刻、コントローラー制御中は現在ステートの経過秒。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.CurrentState">
+            <summary>遷移中は遷移元。直接再生中や未評価の場合は空文字列。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.NextState">
+            <summary>遷移中の遷移先。遷移していない場合は空文字列。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.IsTransitioning">
+            <summary>ステート間またはスケルタルクリップ間の遷移を処理している場合に true。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.CurrentClip">
+            <summary>直接再生中のクリップ、またはコントローラーの最も重みの大きいクリップのアセット参照。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.Duration">
+            <summary>現在のクリップの長さを秒で取得する。クリップを解決できない場合は 0。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.NormalizedTime">
+            <summary>現在のクリップの評価位置を 0〜1 で取得する。ループ時は周回内の位置。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameAnimation.BlendWeight">
+            <summary>遷移先の重みを 0〜1 で取得する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.IsInState(System.String)">
+            <summary>現在ステートを名前で判定する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.SetBool(System.String,System.Boolean)">
+            <summary>Bool パラメーターを変更する。存在しないパラメーターや型の不一致はエラー。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.GetBool(System.String)">
+            <summary>Bool パラメーターの現在値を取得する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.SetFloat(System.String,System.Single)">
+            <summary>Float パラメーターを変更する。有限値を指定する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.GetFloat(System.String)">
+            <summary>Float パラメーターの現在値を取得する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.SetInt(System.String,System.Int32)">
+            <summary>Int パラメーターを変更する。評価器の単精度で表せる範囲で使用する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.GetInt(System.String)">
+            <summary>Int パラメーターの現在値を取得する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.SetTrigger(System.String)">
+            <summary>次回以降のコントローラー評価で消費できる Trigger をセットする。</summary>
+        </member>
+        <member name="M:Nexus.Managed.GameAnimation.ResetTrigger(System.String)">
+            <summary>まだ消費されていない Trigger を取り消す。</summary>
+        </member>
+        <member name="T:Nexus.Managed.SkeletalAnimation">
+            <summary>スケルタルアニメーションの型付きコンポーネントハンドル。</summary>
+        </member>
+        <member name="M:Nexus.Managed.SkeletalAnimation.CrossFadeClip(System.String,System.Single)">
+            <summary>現在の姿勢から指定クリップへブレンドし、自動遷移を停止する。</summary>
+            <param name="asset">骨格クリップのアセット参照。</param>
+            <param name="seconds">ブレンド時間。0 は即時切り替え。</param>
+        </member>
+        <member name="T:Nexus.Managed.KeyframeAnimation">
+            <summary>プロパティアニメーションの型付きコンポーネントハンドル。</summary>
+        </member>
+        <member name="T:Nexus.Managed.TimelinePlayer">
+            <summary>Entity に割り当てられた .nxtimeline の型付き再生ハンドル。</summary>
+        </member>
+        <member name="P:Nexus.Managed.TimelinePlayer.Asset">
+            <summary>シーケンスのアセット参照を取得または変更する。</summary>
+        </member>
+        <member name="P:Nexus.Managed.TimelinePlayer.PlaybackSpeed">
+            <summary>0 以上の再生速度。</summary>
+        </member>
+        <member name="P:Nexus.Managed.TimelinePlayer.Loop">
+            <summary>コンポーネントのループ要求。アセット自体のループ設定も適用される。</summary>
+        </member>
+        <member name="P:Nexus.Managed.TimelinePlayer.CurrentTime">
+            <summary>シーケンスの現在位置を秒で取得する。</summary>
+        </member>
+        <member name="P:Nexus.Managed.TimelinePlayer.Duration">
+            <summary>シーケンスの全長を秒で取得する。</summary>
+        </member>
+        <member name="P:Nexus.Managed.TimelinePlayer.IsPlaying">
+            <summary>時計の再生要求が有効な場合に true。</summary>
+        </member>
+        <member name="P:Nexus.Managed.TimelinePlayer.IsFinished">
+            <summary>ループなしのシーケンスが終端に達した場合に true。</summary>
+        </member>
+        <member name="M:Nexus.Managed.TimelinePlayer.Play">
+            <summary>現在位置から再生する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.TimelinePlayer.Pause">
+            <summary>現在位置を保持して時計を止める。</summary>
+        </member>
+        <member name="M:Nexus.Managed.TimelinePlayer.Resume">
+            <summary>現在位置から再開する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.TimelinePlayer.Stop">
+            <summary>開始位置へ戻し、時計を止める。</summary>
+        </member>
+        <member name="M:Nexus.Managed.TimelinePlayer.Restart">
+            <summary>開始位置から再生する。</summary>
+        </member>
+        <member name="M:Nexus.Managed.TimelinePlayer.SetTime(System.Single)">
+            <summary>シーケンスの再生位置を指定する。</summary>
+            <param name="seconds">開始位置からの非負秒。</param>
+        </member>
         <member name="M:Nexus.Managed.InputState.Down(System.Int32)">
             <summary>Windows Virtual-Key番号の保持状態。focusがない場合はfalse。</summary>
         </member>
@@ -282,20 +468,38 @@
         <member name="T:Nexus.Managed.InputTriggerEvent">
             <summary>入力アクションの状態遷移を表すフラグです。</summary>
         </member>
+        <member name="T:Nexus.Managed.InputActionReference">
+            <summary>Input Action アセットの永続 UUID 参照。</summary>
+        </member>
+        <member name="T:Nexus.Managed.InputMappingContextReference">
+            <summary>Mapping Context アセットの永続 UUID 参照。</summary>
+        </member>
         <member name="T:Nexus.Managed.InputActions">
             <summary>全操作の不変snapshot。同じframeの押下は読むたびに消費しない。</summary>
         </member>
         <member name="T:Nexus.Managed.AudioRequest">
             固定24 byteのheader。可変長UTF-8 pathだけを後ろへ連結する。 
         </member>
+        <member name="T:Nexus.Managed.PrefabReference">
+            <summary>ProjectのPrefabをAsset UUIDで参照します。</summary>
+        </member>
+        <member name="M:Nexus.Managed.PrefabReference.Parse(System.String)">
+            <summary>空文字か、asset:// に続く UUID を読み込みます。</summary>
+        </member>
         <member name="T:Nexus.Managed.ColliderShape">
             <summary>Triangle MeshはStatic/Kinematic専用。動く複雑な形状はConvexMeshを使う。</summary>
         </member>
         <member name="T:Nexus.Managed.CollisionLayers">
-            <summary>32個の衝突レイヤー。両方のColliderのmaskが相手を許可したときだけ衝突する。</summary>
+            <summary>32個の衝突レイヤー。接触可否はプロジェクトの衝突マトリクスで決まる。</summary>
         </member>
         <member name="T:Nexus.Managed.GameCollider">
             <summary>共通ECSのColliderを操作する。Collider単体はStatic、RigidBody併用で運動する。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameCollider.Center">
+            <summary>Entityのローカル座標で指定する形状の中心。</summary>
+        </member>
+        <member name="P:Nexus.Managed.GameCollider.LocalRotation">
+            <summary>形状のローカルEuler回転（度）。</summary>
         </member>
         <member name="P:Nexus.Managed.GameCollider.CollisionMask">
             <summary>旧保存データとの互換用。接触可否には影響しません。Project共通の衝突マトリクスを使用してください。</summary>
