@@ -45,12 +45,4 @@ COMPONENT "RigidBody" object 2 "fields" object 21 "allowSleeping" bool 1 "angula
 COMPONENT "Script" object 2 "fields" object 5 "additional" array 0 "enabled" bool 1 "propertyState" string "{\"schemaVersion\":1,\"types\":{\"ManagedGameplay.behaviours.PlayerMove\":{\"values\":{\"cameraEntity\":{\"EntityReference\":\"b833af7e4eaa20a70000000000000004\"}},\"version\":1}}}" "scriptType" string "ManagedGameplay.behaviours.PlayerMove" "slotId" object 2 "fields" object 2 "high" uint 12788530823921560584 "low" uint 1 "type" string "PersistentId" "type" string "Script"
 COMPONENT "SkeletalAnimation" object 2 "fields" object 21 "applyRootMotion" bool 1 "blendClipAsset" string "" "blendLoop" bool 1 "blendSpeed" float 1 "blendWeight" float 0 "clipAsset" string "" "controllerAsset" string "asset://83966b0d-7768-4e82-a308-55291e5ec256" "controllerParameters" string "{\"Moving\":0.0}" "crossfadeDuration" float 0.20000000298023224 "elapsed" float 0 "layerAsset" string "" "loop" bool 1 "playbackSpeed" float 1 "playing" bool 1 "reverseEvents" bool 0 "rootMotion" bool 0 "rootMotionAxes" object 2 "fields" object 3 "x" float 1 "y" float 0 "z" float 1 "type" string "Vector3" "rootMotionJoint" string "" "rootMotionRotation" bool 1 "speedCurveAsset" string "" "speedCurveDuration" float 0 "type" string "SkeletalAnimation"
 END_ENTITY
-ENTITY 1880622778502473775 1 "Entity"
-TRANSFORM 6.16955948 3.17864084 0 0 0 0 1 1 1 1
-PARENT 0 0
-CAMERA 0
-PRIMITIVE 1 1 1 1 1 1 4294967295 1 "" "" 0 0 1 1 1 1 0 1 1 0 0 0 1 1 1 1 0 0
-DIRECTIONAL_LIGHT 0
-COMPONENTS 0
-END_ENTITY
 END_LEVEL
