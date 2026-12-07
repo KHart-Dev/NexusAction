@@ -17,8 +17,11 @@ public sealed class PlayerMove : ScriptBehaviour
     public float MoveSpeed{get;set;} = 5.0f;
     
     // animationのためのコンポーネント
-    private GameComponent? locomotion;
+    private const string MovingParameter = "Moving";
+    private const string SpeedParameter = "Speed";
+    private SkeletalAnimation? locomotion;
     private bool? wasMoving;
+    private float? lastAnimationSpeed;
 
     // 移動方向のためのカメラ
     [Expose(Id = "cameraEntity",Label = "CameraEntity")]
@@ -30,7 +33,7 @@ public sealed class PlayerMove : ScriptBehaviour
     // 開始時処理
     protected override void OnCreate()
     {
-        Entity.TryGetComponent("SkeletalAnimation",out locomotion);
+        Entity.TryGetComponent(out locomotion);
     }
 
     // 有効な間、ゲーム更新ごとに呼ばれます。Pause中は呼ばれません。
@@ -109,18 +112,24 @@ public sealed class PlayerMove : ScriptBehaviour
         UpdateMoveAnimation(hasDirection);
     }
 
-     // publicメソッド ===========================================//
-     private void UpdateMoveAnimation(bool isMoving)
+    private void UpdateMoveAnimation(bool isMoving)
     {
-        if(locomotion == null || wasMoving == isMoving)
+        if (locomotion == null)
         {
             return;
         }
 
-        locomotion.Set("controllerParameters",isMoving
-        ? "{\"Moving\":true}"
-        :"{\"Moving\":false}");
+        float speed = isMoving ? MoveSpeed : 0f;
+        if (lastAnimationSpeed != speed)
+        {
+            locomotion.SetFloat(SpeedParameter, speed);
+            lastAnimationSpeed = speed;
+        }
 
-        wasMoving = isMoving;
+        if (wasMoving != isMoving)
+        {
+            locomotion.SetBool(MovingParameter, isMoving);
+            wasMoving = isMoving;
+        }
     }
 }

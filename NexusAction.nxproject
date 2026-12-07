@@ -2,7 +2,7 @@
   "engine": {
     "association": "installed",
     "id": "nexus",
-    "version": "1.9.3"
+    "version": "1.9.6"
   },
   "modules": [
     {
