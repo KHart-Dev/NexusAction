@@ -36,8 +36,29 @@
       "parameterX": "Speed",
       "parameterY": "Direction",
       "position": [
-        285.0,
-        12.0
+        280.502197265625,
+        -284.79315185546875
+      ],
+      "speed": 1.0
+    },
+    {
+      "asset": "asset://b072c29d-9375-4861-9276-cb765773bd7e",
+      "blend": "Clip",
+      "loop": true,
+      "motions": [
+        {
+          "asset": "asset://b072c29d-9375-4861-9276-cb765773bd7e",
+          "speed": 4.039999961853027,
+          "x": 0.25,
+          "y": 0.0
+        }
+      ],
+      "name": "Sprint",
+      "parameterX": "Speed",
+      "parameterY": "Direction",
+      "position": [
+        318.90521240234375,
+        19.319435119628906
       ],
       "speed": 1.0
     }
@@ -46,32 +67,32 @@
     {
       "conditions": [
         {
-          "operation": "True",
+          "operation": "False",
           "parameter": "Moving",
-          "value": 0.0
+          "value": 0.10000000149011612
         }
       ],
-      "duration": 0.15000000596046448,
+      "duration": 0.20000000298023224,
       "exitTime": 1.0,
-      "from": "Idle",
+      "from": "Sprint",
       "hasExitTime": false,
       "offset": 0.0,
-      "to": "Walk"
+      "to": "Idle"
     },
     {
       "conditions": [
         {
-          "operation": "False",
+          "operation": "True",
           "parameter": "Moving",
-          "value": 0.0
+          "value": 0.10000000149011612
         }
       ],
-      "duration": 0.15000000596046448,
+      "duration": 0.20000000298023224,
       "exitTime": 1.0,
-      "from": "Walk",
+      "from": "Idle",
       "hasExitTime": false,
       "offset": 0.0,
-      "to": "Idle"
+      "to": "Sprint"
     }
   ],
   "version": 1
