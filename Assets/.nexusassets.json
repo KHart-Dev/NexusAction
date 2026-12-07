@@ -7,6 +7,7 @@
     ".nexus-trash/51d92014-8a8b-4329-a92b-db00627be2d1/imc_common.inputcontext": "e64cfb8c-fec2-4b2c-92c2-665b53906882",
     ".nexus-trash/51d92014-8a8b-4329-a92b-db00627be2d1/imc_gameplay.inputcontext": "808bb105-40bb-4b78-816a-8db16c6e4c30",
     ".nexus-trash/51d92014-8a8b-4329-a92b-db00627be2d1/imc_menu.inputcontext": "76f3d98f-dbfe-4f34-8be1-0925fc161aba",
+    ".nexus-trash/9a3b8575-0ed8-4d02-bf56-535ab652b4b6/prefab1.nxprefab": "20d697d1-c678-4061-bd27-438161902d78",
     ".nexus-trash/f781bfac-4894-475b-bc4a-3ada60d143c4/ia_cancel.inputaction": "d5a7fbe6-fe98-4b16-abf1-3f60d13a8729",
     ".nexus-trash/f781bfac-4894-475b-bc4a-3ada60d143c4/ia_confirm.inputaction": "467eee66-96c7-4b63-a6d4-57eb2f2f1a98",
     ".nexus-trash/f781bfac-4894-475b-bc4a-3ada60d143c4/ia_jump.inputaction": "5277e343-8007-4c9c-82fa-661277379133",
@@ -92,7 +93,8 @@
     "models/human/human.gltf": "eff1aaa0-6a7e-4f3f-809c-50634469094d",
     "models/lowpolygon/box.gltf": "fcc44c44-3241-4690-bac3-8c6c69a84ba4",
     "models/robot/scene.gltf": "1c32602b-d1e8-47f5-bc77-1cb9b5641ea5",
-    "prefab/prefab1.nxprefab": "20d697d1-c678-4061-bd27-438161902d78"
+    "prefab/prefab1.nxprefab": "20d697d1-c678-4061-bd27-438161902d78",
+    "textures/develop/orange/texture_01.png": "a5f39acf-f52d-4882-bb7f-5c2c029b38ed"
   },
   "assets": {
     "011ef440-b92e-4d24-9f88-45a341d7fe23": "Animations/human/Sword_Idle.nxanim",
@@ -103,7 +105,7 @@
     "19b28417-0dea-426c-85f1-1e3b771baa98": "Animations/human/Push_Loop.nxanim",
     "1c32602b-d1e8-47f5-bc77-1cb9b5641ea5": "Models/Robot/scene.gltf",
     "1c3c83af-44cf-4c93-b2a9-9fb2c43390d8": "Animations/human/Sitting_Exit.nxanim",
-    "20d697d1-c678-4061-bd27-438161902d78": "Prefab/Prefab1.nxprefab",
+    "20d697d1-c678-4061-bd27-438161902d78": ".nexus-trash/9a3b8575-0ed8-4d02-bf56-535ab652b4b6/Prefab1.nxprefab",
     "21b04e21-1b1d-4740-9103-1da08ef04d7f": "Animations/human/Swim_Idle_Loop.nxanim",
     "23102e6f-6cde-41a9-a18c-24a4001fe8ed": "Animations/human/Idle_Torch_Loop.nxanim",
     "261632db-5569-4638-9849-a9e5365255db": "Input/Player/IMC_PlayerMove.inputcontext",
@@ -147,6 +149,7 @@
     "9c0a0118-5c2a-425b-ba1d-1b0595188eb4": "Animations/human/Spell_Simple_Idle_Loop.nxanim",
     "9df2e0c0-7d52-4276-9330-0111682c646a": "Animations/human/Idle_Loop.nxanim",
     "9e734234-a1c7-456f-bb29-c129c042b10c": "Animations/human/A_TPose.nxanim",
+    "a5f39acf-f52d-4882-bb7f-5c2c029b38ed": "Textures/Develop/Orange/texture_01.png",
     "a7f90ac7-94f6-42a2-b2d8-a9124736c3da": "Animations/human/Driving_Loop.nxanim",
     "b072c29d-9375-4861-9276-cb765773bd7e": "Animations/human/Sprint_Loop.nxanim",
     "b10ffb6f-17e1-4f47-9569-5f7b6715ae0a": "Animations/scene/Jump.nxanim",

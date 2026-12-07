@@ -2,16 +2,38 @@ NEXUS_LEVEL 15
 LEVEL "Startup"
 LIGHTING 0
 ENVIRONMENT "" 1 0
-ENTITY 13273145483811496103 1 "Ground"
-TRANSFORM 0 0.127081871 0 0 0 0 1 50 1 50
+ENTITY 13273145483811496103 5 "Player"
+TRANSFORM -1.94916868 0.535934448 1.82687795 0 0 0 1 1 1 1
 PARENT 0 0
 CAMERA 0
-PRIMITIVE 1 1 1 1 1 1 4294967295 1 "" "Textures/Develop/Dark/texture_08.png" 0 0 1 1 1 1 0 1 1 0 0 0 1 3 5 5 0 0
+PRIMITIVE 1 1 1 1 1 1 4294967295 1 "Models/Human/human.gltf" "Textures/Develop/Orange/texture_04.png" 0 0 1 1 1 1 0 1 1 0 0 0 1 0 1 1 0 0
+DIRECTIONAL_LIGHT 0
+COMPONENTS 5
+COMPONENT "AnimationPlayer" object 2 "fields" object 13 "animationAsset" string "" "animationIndex" uint 6 "blendAnimationAsset" string "" "blendAnimationIndex" uint 0 "blendLoop" bool 1 "blendTime" float 0 "blendWeight" float 0 "fadeDuration" float 0 "fadeElapsed" float 0 "loop" bool 1 "playbackSpeed" float 1 "playing" bool 1 "time" float 0 "type" string "AnimationPlayer"
+COMPONENT "Collider" object 2 "fields" object 13 "center" array 3 float 0 float 0.86000001430511475 float 0 "collisionLayer" int 1 "collisionMask" int -1 "enabled" bool 1 "friction" float 0.5 "halfExtent" array 3 float 0.5 float 1 float 0.5 "halfHeight" float 0.62000000476837158 "localRotation" array 3 float 0 float 0 float 0 "meshAsset" string "" "radius" float 0.23999999463558197 "restitution" float 0 "sensor" bool 0 "shape" int 2 "type" string "Collider"
+COMPONENT "RigidBody" object 2 "fields" object 21 "allowSleeping" bool 1 "angularDamping" float 0.05000000074505806 "angularVelocity" array 3 float 0 float 0 float 0 "collisionLayer" int 0 "collisionMask" int -1 "continuous" bool 0 "enabled" bool 1 "friction" float 0.5 "gravityScale" float 1 "halfExtent" array 3 float 0.5 float 0.5 float 0.5 "halfHeight" float 0.5 "linearDamping" float 0.05000000074505806 "mass" float 1 "motion" int 1 "positionConstraints" int 0 "radius" float 0.5 "restitution" float 0 "rotationConstraints" int 0 "sensor" bool 0 "shape" int 0 "velocity" array 3 float 0 float 0 float 0 "type" string "RigidBody"
+COMPONENT "Script" object 2 "fields" object 5 "additional" array 0 "enabled" bool 1 "propertyState" string "{\"schemaVersion\":1,\"types\":{\"ManagedGameplay.behaviours.PlayerMove\":{\"values\":{\"cameraEntity\":{\"EntityReference\":\"b833af7e4eaa20a70000000000000004\"},\"moveSpeed\":{\"Float\":10.0}},\"version\":1}}}" "scriptType" string "ManagedGameplay.behaviours.PlayerMove" "slotId" object 2 "fields" object 2 "high" uint 12788530823921560584 "low" uint 1 "type" string "PersistentId" "type" string "Script"
+COMPONENT "SkeletalAnimation" object 2 "fields" object 21 "applyRootMotion" bool 1 "blendClipAsset" string "" "blendLoop" bool 1 "blendSpeed" float 1 "blendWeight" float 0 "clipAsset" string "" "controllerAsset" string "asset://83966b0d-7768-4e82-a308-55291e5ec256" "controllerParameters" string "{\"Moving\":0.0,\"Speed\":0.0}" "crossfadeDuration" float 0.20000000298023224 "elapsed" float 0 "layerAsset" string "" "loop" bool 1 "playbackSpeed" float 1 "playing" bool 1 "reverseEvents" bool 0 "rootMotion" bool 0 "rootMotionAxes" object 2 "fields" object 3 "x" float 1 "y" float 0 "z" float 1 "type" string "Vector3" "rootMotionJoint" string "" "rootMotionRotation" bool 1 "speedCurveAsset" string "" "speedCurveDuration" float 0 "type" string "SkeletalAnimation"
+END_ENTITY
+ENTITY 3588880653111048720 1 "Floor"
+TRANSFORM 0 0 0 0 0 0 1 20 1 20
+PARENT 0 0
+CAMERA 0
+PRIMITIVE 1 0.649999976 0.649999976 0.649999976 1 1 4294967295 1 "" "Textures/Develop/Dark/texture_09.png" 0 0 1 1 1 1 0 1 1 0 0 0 1 1 10 10 0 0
 DIRECTIONAL_LIGHT 0
 COMPONENTS 1
-COMPONENT "Collider" object 2 "fields" object 13 "center" array 3 float 0 float -0.5 float 0 "collisionLayer" int 2 "collisionMask" int -1 "enabled" bool 1 "friction" float 0.5 "halfExtent" array 3 float 0.5 float 0.5 float 0.5 "halfHeight" float 0.5 "localRotation" array 3 float 0 float 0 float 0 "meshAsset" string "" "radius" float 0.5 "restitution" float 0 "sensor" bool 0 "shape" int 0 "type" string "Collider"
+COMPONENT "Collider" object 2 "fields" object 13 "center" array 3 float 0 float 0 float 0 "collisionLayer" int 2 "collisionMask" int -1 "enabled" bool 1 "friction" float 0.5 "halfExtent" array 3 float 0.5 float 0.5 float 0.5 "halfHeight" float 0.5 "localRotation" array 3 float 0 float 0 float 0 "meshAsset" string "" "radius" float 0.5 "restitution" float 0 "sensor" bool 0 "shape" int 0 "type" string "Collider"
 END_ENTITY
-ENTITY 17742157981747333591 2 "Sky"
+ENTITY 13273145483811496103 4 "Camera"
+TRANSFORM 0 1.50922334 -3.1828413 0 0 0 1 1 1 1
+PARENT 0 0
+CAMERA 1 0.785398185 0.100000001 1000 1 1 1
+PRIMITIVE 0
+DIRECTIONAL_LIGHT 0
+COMPONENTS 1
+COMPONENT "Script" object 2 "fields" object 5 "additional" array 0 "enabled" bool 1 "propertyState" string "{\"schemaVersion\":1,\"types\":{\"ManagedGameplay.behaviours.CameraRotate\":{\"values\":{\"distance\":{\"Float\":6.199999809265137},\"followSpeed\":{\"Float\":5.309999942779541},\"height\":{\"Float\":1.059999942779541},\"rotateSpeed\":{\"Float\":4.480000019073486},\"rotationSpeed\":{\"Float\":10.010000228881836},\"target\":{\"EntityReference\":\"b833af7e4eaa20a70000000000000005\"}},\"version\":1}}}" "scriptType" string "ManagedGameplay.behaviours.CameraRotate" "slotId" object 2 "fields" object 2 "high" uint 11943346165137707469 "low" uint 3 "type" string "PersistentId" "type" string "Script"
+END_ENTITY
+ENTITY 3588880653111048720 7 "Sky"
 TRANSFORM 0 0 0 0 0 0 1 1 1 1
 PARENT 0 0
 CAMERA 0
@@ -19,30 +41,34 @@ PRIMITIVE 0
 DIRECTIONAL_LIGHT 0
 COMPONENTS 4
 COMPONENT "ExponentialHeightFog" object 2 "fields" object 9 "atmosphereContribution" float 1 "color" array 3 float 0.44999998807907104 float 0.55000001192092896 float 0.64999997615814209 "cutoffDistance" float 0 "density" float 0.0099999997764825821 "enabled" bool 1 "heightFalloff" float 0.20000000298023224 "heightOffset" float 0 "maxOpacity" float 1 "startDistance" float 0 "type" string "ExponentialHeightFog"
-COMPONENT "SkyAtmosphere" object 2 "fields" object 10 "driveSun" bool 1 "enabled" bool 1 "mieAnisotropy" float 0.80000001192092896 "mieScale" float 1 "nightIntensity" float 0.0020000000949949026 "rayleighScale" float 1 "skyIntensity" float 1 "sunAzimuth" float 90 "sunIntensity" float 4 "timeOfDay" float 7.5300002098083496 "type" string "SkyAtmosphere"
+COMPONENT "SkyAtmosphere" object 2 "fields" object 10 "driveSun" bool 1 "enabled" bool 1 "mieAnisotropy" float 0.80000001192092896 "mieScale" float 1 "nightIntensity" float 0.0020000000949949026 "rayleighScale" float 1 "skyIntensity" float 1 "sunAzimuth" float 0 "sunIntensity" float 4 "timeOfDay" float 9.3500003814697266 "type" string "SkyAtmosphere"
 COMPONENT "SkyLight" object 2 "fields" object 3 "enabled" bool 1 "intensity" float 1 "useAtmosphere" bool 1 "type" string "SkyLight"
 COMPONENT "SkyRenderer" object 2 "fields" object 2 "enabled" bool 1 "intensity" float 1 "type" string "SkyRenderer"
 END_ENTITY
-ENTITY 13273145483811496103 4 "Camera"
-TRANSFORM 0 2.86159658 -10.1477623 0 0 0 1 1 1 1
-PARENT 0 0
-CAMERA 1 0.785398185 0.100000001 1000 1 1 0
-PRIMITIVE 0
-DIRECTIONAL_LIGHT 0
-COMPONENTS 1
-COMPONENT "Script" object 2 "fields" object 5 "additional" array 0 "enabled" bool 1 "propertyState" string "{\"schemaVersion\":1,\"types\":{\"ManagedGameplay.behaviours.CameraRotate\":{\"values\":{\"distance\":{\"Float\":16.459999084472656},\"followSpeed\":{\"Float\":5.309999942779541},\"height\":{\"Float\":0.36000001430511475},\"rotateSpeed\":{\"Float\":4.480000019073486},\"rotationSpeed\":{\"Float\":10.010000228881836},\"target\":{\"EntityReference\":\"b833af7e4eaa20a70000000000000005\"}},\"version\":1}}}" "scriptType" string "ManagedGameplay.behaviours.CameraRotate" "slotId" object 2 "fields" object 2 "high" uint 11943346165137707469 "low" uint 3 "type" string "PersistentId" "type" string "Script"
-END_ENTITY
-ENTITY 13273145483811496103 5 "Player"
-TRANSFORM 0 0.147081867 -0.0584246255 0 0 0 1 3 3 3
+ENTITY 3588880653111048720 11 "Cube"
+TRANSFORM 1.66886806 1 1.7671802 0 0 0 1 1 1 1
 PARENT 0 0
 CAMERA 0
-PRIMITIVE 1 1 1 1 1 1 4294967295 1 "Models/Human/human.gltf" "" 0 0 1 1 1 1 0 1 1 0 0 0 1 0 1 1 0 0
+PRIMITIVE 1 1 1 1 1 1 4294967295 1 "" "Textures/Develop/Red/texture_10.png" 0 0 1 1 1 1 0 1 1 0 0 0 1 1 1 1 0 0
 DIRECTIONAL_LIGHT 0
-COMPONENTS 5
-COMPONENT "AnimationPlayer" object 2 "fields" object 13 "animationAsset" string "" "animationIndex" uint 6 "blendAnimationAsset" string "" "blendAnimationIndex" uint 0 "blendLoop" bool 1 "blendTime" float 0 "blendWeight" float 0 "fadeDuration" float 0 "fadeElapsed" float 0 "loop" bool 1 "playbackSpeed" float 1 "playing" bool 1 "time" float 0 "type" string "AnimationPlayer"
-COMPONENT "Collider" object 2 "fields" object 13 "center" array 3 float 0 float 0.86000001430511475 float 0 "collisionLayer" int 1 "collisionMask" int -1 "enabled" bool 1 "friction" float 0.5 "halfExtent" array 3 float 0.5 float 1 float 0.5 "halfHeight" float 0.62000000476837158 "localRotation" array 3 float 0 float 0 float 0 "meshAsset" string "" "radius" float 0.23999999463558197 "restitution" float 0 "sensor" bool 0 "shape" int 2 "type" string "Collider"
-COMPONENT "RigidBody" object 2 "fields" object 21 "allowSleeping" bool 1 "angularDamping" float 0.05000000074505806 "angularVelocity" array 3 float 0 float 0 float 0 "collisionLayer" int 0 "collisionMask" int -1 "continuous" bool 0 "enabled" bool 1 "friction" float 0.5 "gravityScale" float 1 "halfExtent" array 3 float 0.5 float 0.5 float 0.5 "halfHeight" float 0.5 "linearDamping" float 0.05000000074505806 "mass" float 1 "motion" int 1 "positionConstraints" int 0 "radius" float 0.5 "restitution" float 0 "rotationConstraints" int 0 "sensor" bool 0 "shape" int 0 "velocity" array 3 float 0 float 0 float 0 "type" string "RigidBody"
-COMPONENT "Script" object 2 "fields" object 5 "additional" array 0 "enabled" bool 1 "propertyState" string "{\"schemaVersion\":1,\"types\":{\"ManagedGameplay.behaviours.PlayerMove\":{\"values\":{\"cameraEntity\":{\"EntityReference\":\"b833af7e4eaa20a70000000000000004\"},\"moveSpeed\":{\"Float\":15.0}},\"version\":1}}}" "scriptType" string "ManagedGameplay.behaviours.PlayerMove" "slotId" object 2 "fields" object 2 "high" uint 12788530823921560584 "low" uint 1 "type" string "PersistentId" "type" string "Script"
-COMPONENT "SkeletalAnimation" object 2 "fields" object 21 "applyRootMotion" bool 1 "blendClipAsset" string "" "blendLoop" bool 1 "blendSpeed" float 1 "blendWeight" float 0 "clipAsset" string "" "controllerAsset" string "asset://83966b0d-7768-4e82-a308-55291e5ec256" "controllerParameters" string "{\"Moving\":0.0,\"Speed\":0.0}" "crossfadeDuration" float 0.20000000298023224 "elapsed" float 0 "layerAsset" string "" "loop" bool 1 "playbackSpeed" float 1 "playing" bool 1 "reverseEvents" bool 0 "rootMotion" bool 0 "rootMotionAxes" object 2 "fields" object 3 "x" float 1 "y" float 0 "z" float 1 "type" string "Vector3" "rootMotionJoint" string "" "rootMotionRotation" bool 1 "speedCurveAsset" string "" "speedCurveDuration" float 0 "type" string "SkeletalAnimation"
+COMPONENTS 0
+END_ENTITY
+ENTITY 3588880653111048720 16 "Pillar"
+TRANSFORM -0.255068779 1.99999678 1.94474685 0 0 0 1 0.5 3 0.5
+PARENT 0 0
+CAMERA 0
+PRIMITIVE 1 0.649999976 0.649999976 0.649999976 1 1 4294967295 1 "" "Textures/Develop/Green/texture_10.png" 0 0 1 1 1 1 0 1 1 0 0 0 1 1 1 1 0 0
+DIRECTIONAL_LIGHT 0
+COMPONENTS 1
+COMPONENT "Collider" object 2 "fields" object 13 "center" array 3 float 0 float 0 float 0 "collisionLayer" int 0 "collisionMask" int -1 "enabled" bool 1 "friction" float 0.5 "halfExtent" array 3 float 0.5 float 0.5 float 0.5 "halfHeight" float 0.5 "localRotation" array 3 float 0 float 0 float 0 "meshAsset" string "" "radius" float 0.5 "restitution" float 0 "sensor" bool 0 "shape" int 0 "type" string "Collider"
+END_ENTITY
+ENTITY 3588880653111048720 17 "WindowFrame"
+TRANSFORM -3.57637143 1.10000002 1.95781994 0 0 0 1 1.5 1.20000005 0.200000003
+PARENT 0 0
+CAMERA 0
+PRIMITIVE 1 0.649999976 0.649999976 0.649999976 1 1 4294967295 1 "" "Textures/Develop/Orange/texture_10.png" 0 0 1 1 1 1 0 1 1 0 0 0 1 10 1 1 0 0
+DIRECTIONAL_LIGHT 0
+COMPONENTS 1
+COMPONENT "Collider" object 2 "fields" object 13 "center" array 3 float 0 float 0 float 0 "collisionLayer" int 0 "collisionMask" int -1 "enabled" bool 1 "friction" float 0.5 "halfExtent" array 3 float 0.5 float 0.5 float 0.5 "halfHeight" float 0.5 "localRotation" array 3 float 0 float 0 float 0 "meshAsset" string ":primitive/10" "radius" float 0.5 "restitution" float 0 "sensor" bool 0 "shape" int 3 "type" string "Collider"
 END_ENTITY
 END_LEVEL
