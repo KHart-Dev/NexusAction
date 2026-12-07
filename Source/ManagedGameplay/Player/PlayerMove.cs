@@ -27,6 +27,14 @@ public sealed class PlayerMove : ScriptBehaviour
     [Expose(Id = "cameraEntity",Label = "CameraEntity")]
     public EntityReference CameraEntity {get;set;}
 
+    [Header("Debug")]
+    // 中心の高さ
+    [Expose(Id = "CenterHeight")]
+    public float CenterHeight{get; set;} = 0.5f;
+
+    [Expose(Id = "DebugLineRaito")]
+    public float ScaleRaito{get;set;} = 0.2f;
+
 
     //  Method ===========================================//
     
@@ -110,6 +118,11 @@ public sealed class PlayerMove : ScriptBehaviour
         // アニメーション
         //============================================================
         UpdateMoveAnimation(hasDirection);
+
+        //============================================================
+        // Debug描画
+        //============================================================
+        DrawMoveVector(Entity.WorldPosition,direction,MoveSpeed);
     }
 
     private void UpdateMoveAnimation(bool isMoving)
@@ -131,5 +144,23 @@ public sealed class PlayerMove : ScriptBehaviour
             locomotion.SetBool(MovingParameter, isMoving);
             wasMoving = isMoving;
         }
+    }
+
+    private void DrawMoveVector(Vector3 position,Vector3 dir,float speed)
+    {
+        //============================================================
+        // 取得した方向にベクトルを可視化
+        //============================================================
+
+        // 始点と終点
+        Vector3 start = new Vector3 (position.X,position.Y + CenterHeight , position.Z);
+        
+        // 長さはspeedでスケールする
+        Vector3 end = start + dir * speed * ScaleRaito;
+        // 色は黄色
+        Vector4 color = new Vector4(1.0f,1.0f,0.0f,1.0f);
+
+        //　方向を描画
+        Debug.DrawLine(start,end,color);
     }
 }
